@@ -34,9 +34,6 @@ export default function Header({ lang, name, items }: { lang: Lang; name: string
     <header className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <div className="container header-inner">
         <Link href={`/${lang}`} className="wordmark">
-          <span className="wordmark-mark" aria-hidden>
-            ES
-          </span>
           <span className="wordmark-name">{name}</span>
         </Link>
 
@@ -46,9 +43,6 @@ export default function Header({ lang, name, items }: { lang: Lang; name: string
               {i.label}
             </Link>
           ))}
-          <a href="#contact" onClick={() => setOpen(false)}>
-            {d.nav.contact}
-          </a>
         </nav>
 
         <div className="header-tools">

@@ -4,6 +4,7 @@ import { getCase, getCaseSlugs } from "@/lib/cases";
 import { getDict, isLang, locales, type Lang } from "@/lib/i18n";
 import { pageMeta } from "@/lib/site";
 import Framework from "@/components/Frameworks";
+import { profile } from "@/content/profile";
 
 type P = { params: Promise<{ lang: string; slug: string }> };
 
@@ -166,9 +167,11 @@ export default async function CasePage({ params }: P) {
             <Link href={`/${lang}/case-studies`} className="btn btn-ghost">
               ← {d.cases.back}
             </Link>
-            <a href="#contact" className="btn btn-primary">
-              {d.cta.contact}
-            </a>
+            {profile.email && (
+              <a href={`mailto:${profile.email}`} className="btn btn-primary">
+                {d.cta.contact}
+              </a>
+            )}
           </div>
         </div>
       </div>

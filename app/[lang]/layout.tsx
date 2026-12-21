@@ -8,7 +8,6 @@ import "@fontsource-variable/hanken-grotesk/index.css";
 import "../globals.css";
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
-import ContactBand from "@/components/ContactBand";
 import { profile } from "@/content/profile";
 import { getDict, isLang, locales, t } from "@/lib/i18n";
 import { baseUrl, navItems } from "@/lib/site";
@@ -23,8 +22,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   if (!isLang(lang)) return {};
   return {
     metadataBase: new URL(baseUrl()),
-    title: { default: `${profile.name} — ${t(profile.tagline, lang)}`, template: `%s — ${profile.name}` },
-    description: t(profile.intro, lang),
+    title: { default: `${profile.name} — ${t(profile.title, lang)}`, template: `%s — ${profile.name}` },
+    description: t(profile.description, lang),
     authors: [{ name: profile.name }],
     creator: profile.name,
   };
@@ -50,7 +49,7 @@ export default async function LangLayout({ children, params }: { children: React
     "@context": "https://schema.org",
     "@type": "Person",
     name: profile.name,
-    jobTitle: t(profile.title, lang),
+    jobTitle: "Marketing & Admissions Assistant Specialist",
     url: `${baseUrl()}/${lang}`,
     email: profile.email ? `mailto:${profile.email}` : undefined,
     alumniOf: "MEF University",
@@ -70,13 +69,19 @@ export default async function LangLayout({ children, params }: { children: React
         </a>
         <Header lang={lang} name={profile.name} items={items} />
         <main id="main">{children}</main>
-        <ContactBand lang={lang} />
         <footer className="site-footer">
           <div className="container footer-inner">
-            <p className="footer-tagline">{t(profile.tagline, lang)}</p>
-            <p className="footer-meta">
+            <span>
               © {year} {profile.name}
-            </p>
+            </span>
+            <span className="footer-links">
+              {profile.email && <a href={`mailto:${profile.email}`}>{profile.email}</a>}
+              {profile.linkedin && (
+                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                  LinkedIn
+                </a>
+              )}
+            </span>
           </div>
         </footer>
         <Reveal />

@@ -30,22 +30,13 @@ export function visible<T extends { draft?: boolean }>(items: T[]): T[] {
 
 const dict = {
   en: {
-    nav: { home: "Home", work: "Work", about: "About", resume: "Résumé", contact: "Contact", menu: "Menu", close: "Close" },
+    nav: { home: "Home", work: "Work", resume: "Résumé", inventories: "Inventory Tests", menu: "Menu", close: "Close" },
     theme: { light: "Switch to light mode", dark: "Switch to dark mode" },
     langSwitchLabel: "Sayfayı Türkçe görüntüle",
     skip: "Skip to content",
     enOnly: "This case study is available in English.",
     cta: { work: "Explore My Work", resume: "View Résumé", cv: "Download CV", contact: "Get in touch", all: "All work", readCase: "Read case study" },
-    home: {
-      highlights: "In numbers",
-      work: "Selected work",
-      workSub: "Strategy cases from my MBA — each with the analysis, the decision and how I would measure it.",
-      strengths: "What I bring",
-      insights: "How I work",
-      career: "Career",
-      goals: "Where I’m heading",
-    },
-    about: { title: "About", lead: "An engineer by training, a commercial operator by experience, and a strategist in the making." },
+    inventories: { title: "Inventory Tests", lead: "Results from three inventories: personality, values and career orientation." },
     resume: {
       title: "Résumé",
       lead: "Experience, education and the skills behind them.",
@@ -78,31 +69,17 @@ const dict = {
         hypothetical: "Hypothetical",
       } as Record<string, string>,
     },
-    contact: {
-      eyebrow: "Contact",
-      title: "Let’s talk.",
-      sub: "I’m looking for roles in trade marketing, key account management and business development.",
-      email: "Email",
-    },
+    contact: { email: "Email", phone: "Phone" },
     footer: { rights: "All rights reserved." },
   },
   tr: {
-    nav: { home: "Ana Sayfa", work: "Çalışmalar", about: "Hakkımda", resume: "Özgeçmiş", contact: "İletişim", menu: "Menü", close: "Kapat" },
+    nav: { home: "Ana Sayfa", work: "Çalışmalar", resume: "Özgeçmiş", inventories: "Envanter Testleri", menu: "Menü", close: "Kapat" },
     theme: { light: "Açık temaya geç", dark: "Koyu temaya geç" },
     langSwitchLabel: "View this page in English",
     skip: "İçeriğe geç",
     enOnly: "Bu vaka çalışması İngilizce olarak sunulmaktadır.",
     cta: { work: "Çalışmalarımı İncele", resume: "Özgeçmişi Gör", cv: "CV'yi indir", contact: "İletişime geç", all: "Tüm çalışmalar", readCase: "Vakayı oku" },
-    home: {
-      highlights: "Rakamlarla",
-      work: "Seçilmiş çalışmalar",
-      workSub: "MBA'den strateji vakaları — her birinde analiz, karar ve sonucu nasıl ölçeceğim.",
-      strengths: "Neler katıyorum",
-      insights: "Nasıl çalışırım",
-      career: "Kariyer",
-      goals: "Hedeflerim",
-    },
-    about: { title: "Hakkımda", lead: "Eğitimiyle mühendis, deneyimiyle ticari operasyon insanı, yönelimiyle stratejist." },
+    inventories: { title: "Envanter Testleri", lead: "Üç envanterin sonuçları: kişilik, değerler ve mesleki yönelim." },
     resume: {
       title: "Özgeçmiş",
       lead: "Deneyim, eğitim ve bunların arkasındaki beceriler.",
@@ -135,12 +112,7 @@ const dict = {
         hypothetical: "Hipotetik",
       } as Record<string, string>,
     },
-    contact: {
-      eyebrow: "İletişim",
-      title: "Konuşalım.",
-      sub: "Trade marketing, kilit müşteri yönetimi ve iş geliştirme alanlarında pozisyonlarla ilgileniyorum.",
-      email: "E-posta",
-    },
+    contact: { email: "E-posta", phone: "Telefon" },
     footer: { rights: "Tüm hakları saklıdır." },
   },
 };
@@ -152,6 +124,6 @@ export function getDict(lang: Lang): Dict {
 
 export const routes = [
   { key: "work", path: "/case-studies" },
-  { key: "about", path: "/about" },
   { key: "resume", path: "/resume" },
+  { key: "inventories", path: "/inventories" },
 ] as const;
