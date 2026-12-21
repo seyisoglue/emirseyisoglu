@@ -123,7 +123,7 @@ export function getDict(lang: Lang): Dict {
 }
 
 export const routes = [
-  { key: "work", path: "/case-studies" },
   { key: "resume", path: "/resume" },
   { key: "inventories", path: "/inventories" },
+  { key: "work", path: "/case-studies" },
 ] as const;
