@@ -1032,3 +1032,11 @@ a.pill:hover { border-color: var(--accent); transform: translateY(-1px); }
 .inventory-visual .hv-dot, .tile .hv-dot { }
 
 @media (max-width: 960px) { .tiles { grid-template-columns: 1fr; max-width: 560px; } }
+
+/* Résumé hero */
+.cv-hero { padding: clamp(48px, 7vw, 88px) 0 clamp(36px, 5vw, 56px); }
+.cv-hero-inner { display: grid; justify-items: center; text-align: center; gap: 24px; }
+.cv-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.cv-jump .pill { font-weight: 500; }
+.cv-download { margin-top: 4px; gap: 10px; }
+.cv-section { scroll-margin-top: 96px; }

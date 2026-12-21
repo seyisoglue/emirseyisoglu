@@ -3,7 +3,8 @@ import { activities, certifications, education, experience, skills } from "@/con
 import { profile } from "@/content/profile";
 import { getDict, t, tl } from "@/lib/i18n";
 import { metaFor, resolveLang, type P } from "@/lib/page";
-import { PageHero, formatPeriod } from "@/components/ui";
+import { formatPeriod } from "@/components/ui";
+import { IconDownload } from "@/components/icons";
 
 export const generateMetadata = metaFor("/resume", (d) => ({ title: d.resume.title, lead: d.resume.lead }));
 
@@ -11,19 +12,36 @@ export default async function Resume({ params }: P) {
   const lang = await resolveLang(params);
   const d = getDict(lang);
   const r = d.resume;
+  const jump = [
+    { id: "experience", label: r.experience },
+    { id: "education", label: r.education },
+    { id: "activities", label: r.activities },
+    { id: "certifications", label: r.certifications },
+    { id: "skills", label: r.skills },
+  ];
 
   return (
     <>
-      <PageHero eyebrow={d.nav.resume} title={r.title} lead={r.lead}>
-        {profile.cvUrl && (
-          <a href={profile.cvUrl} className="btn btn-primary page-hero-action" target="_blank" rel="noopener">
-            {d.cta.cv} (PDF) ↓
-          </a>
-        )}
-      </PageHero>
+      <header className="cv-hero">
+        <div className="container cv-hero-inner">
+          <h1 className="display reveal">{r.title}</h1>
+          <nav className="cv-jump reveal" aria-label={r.title}>
+            {jump.map((j) => (
+              <a key={j.id} href={`#${j.id}`} className="pill">
+                {j.label}
+              </a>
+            ))}
+          </nav>
+          {profile.cvUrl && (
+            <a href={profile.cvUrl} className="btn btn-primary cv-download reveal" target="_blank" rel="noopener">
+              <IconDownload /> {d.cta.cv} (PDF)
+            </a>
+          )}
+        </div>
+      </header>
 
       <div className="container cv">
-        <section className="cv-section" aria-labelledby="cv-exp">
+        <section id="experience" className="cv-section" aria-labelledby="cv-exp">
           <h2 id="cv-exp" className="cv-heading">{r.experience}</h2>
           <div className="cv-body">
             {experience.map((e) => (
@@ -55,7 +73,7 @@ export default async function Resume({ params }: P) {
           </div>
         </section>
 
-        <section className="cv-section" aria-labelledby="cv-edu">
+        <section id="education" className="cv-section" aria-labelledby="cv-edu">
           <h2 id="cv-edu" className="cv-heading">{r.education}</h2>
           <div className="cv-body">
             {education.map((e) => (
@@ -88,7 +106,7 @@ export default async function Resume({ params }: P) {
           </div>
         </section>
 
-        <section className="cv-section" aria-labelledby="cv-act">
+        <section id="activities" className="cv-section" aria-labelledby="cv-act">
           <h2 id="cv-act" className="cv-heading">{r.activities}</h2>
           <div className="cv-body">
             <ul className="rule-list reveal">
@@ -99,7 +117,7 @@ export default async function Resume({ params }: P) {
           </div>
         </section>
 
-        <section className="cv-section" aria-labelledby="cv-cert">
+        <section id="certifications" className="cv-section" aria-labelledby="cv-cert">
           <h2 id="cv-cert" className="cv-heading">{r.certifications}</h2>
           <div className="cv-body">
             <ul className="cert-list reveal">
@@ -113,7 +131,7 @@ export default async function Resume({ params }: P) {
           </div>
         </section>
 
-        <section className="cv-section" aria-labelledby="cv-skills">
+        <section id="skills" className="cv-section" aria-labelledby="cv-skills">
           <h2 id="cv-skills" className="cv-heading">{r.skills}</h2>
           <div className="cv-body">
             <dl className="skills reveal">
