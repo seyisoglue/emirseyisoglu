@@ -31,10 +31,12 @@ export default async function Home({ params }: P) {
       <div className="home-bg" aria-hidden />
       <div className="container">
         <header className="home-head reveal">
-          <span className="avatar" aria-hidden>
-            {initials}
-          </span>
-          <h1 className="home-name">{profile.name}</h1>
+          <div className="home-id">
+            <span className="avatar" aria-hidden>
+              {initials}
+            </span>
+            <h1 className="home-name">{profile.name}</h1>
+          </div>
           <p className="home-summary">{t(profile.summary, lang)}</p>
           <ul className="pills">
             {profile.linkedin && (
