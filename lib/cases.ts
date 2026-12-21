@@ -12,13 +12,16 @@ export const caseTypes: CaseType[] = ["real-company", "academic", "personal", "h
 export type Level = "high" | "medium" | "low";
 export type PorterForce = { level: Level; notes: string[] };
 export type Frameworks = {
-  swot?: { strengths: string[]; weaknesses: string[]; opportunities: string[]; threats: string[] };
+  swot?: Partial<Record<"strengths" | "weaknesses" | "opportunities" | "threats", string[]>>;
   pestle?: Partial<Record<"political" | "economic" | "social" | "technological" | "legal" | "environmental", string[]>>;
   stp?: { segments: { name: string; description: string; target?: boolean }[]; targeting: string; positioning: string };
-  fourP?: { product: string[]; price: string[]; place: string[]; promotion: string[] };
+  fourP?: Partial<Record<"product" | "price" | "place" | "promotion", string[]>>;
   porter?: Partial<Record<"rivalry" | "newEntrants" | "substitutes" | "buyerPower" | "supplierPower", PorterForce>>;
 };
 export type Source = { title: string; url?: string; publisher?: string; year?: string | number };
+export type Media = { src: string; caption?: string; wide?: boolean };
+export type Video = { src: string; poster?: string; caption?: string };
+export type Download = { label: string; href: string };
 
 export type CaseMeta = {
   slug: string;
@@ -27,7 +30,10 @@ export type CaseMeta = {
   type: CaseType;
   category: string;
   company?: string;
+  context?: string;
+  role?: string;
   date?: string;
+  cover?: string;
   tags: string[];
   order: number;
   featured: boolean;
@@ -36,8 +42,16 @@ export type CaseMeta = {
   fallback: boolean; // requested language missing → English shown
 };
 
-export type Part = { kind: "html"; html: string } | { kind: "framework"; name: keyof Frameworks };
+export type Part =
+  | { kind: "html"; html: string }
+  | { kind: "framework"; name: keyof Frameworks }
+  | { kind: "video" }
+  | { kind: "gallery" };
 export type CaseFull = CaseMeta & {
+  disclaimer?: string;
+  video?: Video;
+  gallery: Media[];
+  downloads: Download[];
   parts: Part[];
   toc: { id: string; text: string }[];
   frameworks: Frameworks;
@@ -90,16 +104,21 @@ function load(slug: string, lang: Lang): CaseFull | null {
   html = html.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, "</table></div>");
 
   const parts: Part[] = [];
-  const re = /<!--\s*framework:(\w+)\s*-->/g;
+  const re = /<!--\s*(framework|media):(\w+)\s*-->/g;
   let last = 0;
   let m: RegExpExecArray | null;
   const used: string[] = [];
   while ((m = re.exec(html))) {
     parts.push({ kind: "html", html: html.slice(last, m.index) });
-    const name = m[1] as keyof Frameworks;
-    if (frameworks[name]) {
-      parts.push({ kind: "framework", name });
-      used.push(name);
+    if (m[1] === "media") {
+      if (m[2] === "video" && data.video) parts.push({ kind: "video" });
+      if (m[2] === "gallery" && Array.isArray(data.gallery) && data.gallery.length) parts.push({ kind: "gallery" });
+    } else {
+      const name = m[2] as keyof Frameworks;
+      if (frameworks[name]) {
+        parts.push({ kind: "framework", name });
+        used.push(name);
+      }
     }
     last = m.index + m[0].length;
   }
@@ -116,7 +135,14 @@ function load(slug: string, lang: Lang): CaseFull | null {
     type: (caseTypes.includes(data.type) ? data.type : "personal") as CaseType,
     category: String(data.category ?? "Strategy"),
     company: data.company ? String(data.company) : undefined,
+    context: data.context ? String(data.context) : undefined,
+    role: data.role ? String(data.role) : undefined,
     date: data.date ? String(data.date) : undefined,
+    cover: data.cover ? String(data.cover) : undefined,
+    disclaimer: data.disclaimer ? String(data.disclaimer) : undefined,
+    video: data.video as Video | undefined,
+    gallery: Array.isArray(data.gallery) ? (data.gallery as Media[]) : [],
+    downloads: Array.isArray(data.downloads) ? (data.downloads as Download[]) : [],
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     order: typeof data.order === "number" ? data.order : 99,
     featured: data.featured === true,
@@ -135,7 +161,7 @@ export function getCases(lang: Lang): CaseMeta[] {
     .map((s) => load(s, lang))
     .filter((c): c is CaseFull => !!c && (SHOW_DRAFTS || !c.draft))
     .sort((a, b) => a.order - b.order)
-    .map(({ parts, toc, frameworks, sources, ...meta }) => meta);
+    .map(({ parts, toc, frameworks, sources, disclaimer, video, gallery, downloads, ...meta }) => meta);
 }
 
 export function getCase(slug: string, lang: Lang): CaseFull | null {

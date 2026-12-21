@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import "@fontsource/cormorant-garamond/400.css";
 import "@fontsource/cormorant-garamond/500.css";
@@ -9,6 +8,7 @@ import "@fontsource-variable/hanken-grotesk/index.css";
 import "../globals.css";
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
+import ContactBand from "@/components/ContactBand";
 import { profile } from "@/content/profile";
 import { getDict, isLang, locales, t } from "@/lib/i18n";
 import { baseUrl, navItems } from "@/lib/site";
@@ -52,6 +52,9 @@ export default async function LangLayout({ children, params }: { children: React
     name: profile.name,
     jobTitle: t(profile.title, lang),
     url: `${baseUrl()}/${lang}`,
+    email: profile.email ? `mailto:${profile.email}` : undefined,
+    alumniOf: "MEF University",
+    worksFor: { "@type": "Organization", name: "MEF University" },
     ...(profile.linkedin ? { sameAs: [profile.linkedin] } : {}),
   };
 
@@ -65,37 +68,15 @@ export default async function LangLayout({ children, params }: { children: React
         <a href="#main" className="skip-link">
           {d.skip}
         </a>
-        <Header
-          lang={lang}
-          name={profile.name}
-          items={items}
-          primary={["about", "expertise", "experience", "caseStudies", "vision"]}
-        />
+        <Header lang={lang} name={profile.name} items={items} />
         <main id="main">{children}</main>
+        <ContactBand lang={lang} />
         <footer className="site-footer">
-          <div className="container footer-grid">
-            <div>
-              <p className="footer-tagline">{t(profile.tagline, lang)}</p>
-              <p className="footer-alt">{t(profile.taglineAlt, lang)}</p>
-            </div>
-            <nav className="footer-nav" aria-label="Footer">
-              {items.map((i) => (
-                <Link key={i.key} href={`/${lang}${i.path}`}>
-                  {i.label}
-                </Link>
-              ))}
-            </nav>
-            <div className="footer-meta">
-              {profile.email && <a href={`mailto:${profile.email}`}>{profile.email}</a>}
-              {profile.linkedin && (
-                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-                  LinkedIn ↗
-                </a>
-              )}
-              <span>
-                © {year} {profile.name}. {d.footer.rights}
-              </span>
-            </div>
+          <div className="container footer-inner">
+            <p className="footer-tagline">{t(profile.tagline, lang)}</p>
+            <p className="footer-meta">
+              © {year} {profile.name}
+            </p>
           </div>
         </footer>
         <Reveal />

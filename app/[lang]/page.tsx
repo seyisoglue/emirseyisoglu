@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { profile, inventories } from "@/content/profile";
-import { capabilities, experience, education } from "@/content/career";
+import { profile, highlights, strengths, inventories } from "@/content/profile";
+import { experience, education } from "@/content/career";
 import { getCases } from "@/lib/cases";
-import { getDict, isLang, t, tl, visible, type Lang } from "@/lib/i18n";
+import { getDict, isLang, t, tl, type Lang } from "@/lib/i18n";
 import { pageMeta } from "@/lib/site";
-import { DraftBadge, Monogram, SectionHead, formatPeriod } from "@/components/ui";
+import { Monogram, SectionHead, formatPeriod } from "@/components/ui";
 import { CaseCard } from "@/components/CaseLibrary";
-import ContactBand from "@/components/ContactBand";
 
 type P = { params: Promise<{ lang: string }> };
 
@@ -22,19 +21,12 @@ export default async function Home({ params }: P) {
   if (!isLang(l)) notFound();
   const lang = l as Lang;
   const d = getDict(lang);
-
-  const cases = getCases(lang);
-  const featured = (cases.filter((c) => c.featured).length ? cases.filter((c) => c.featured) : cases).slice(0, 3);
-  const inv = visible(inventories);
-  const xp = visible(experience);
-  const edu = visible(education);
-  const resumeHref = profile.cvUrl || `/${lang}/experience`;
+  const cases = getCases(lang).filter((c) => c.featured);
   let n = 0;
   const num = () => String(++n).padStart(2, "0");
 
   return (
     <>
-      {/* HERO */}
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
@@ -50,105 +42,46 @@ export default async function Home({ params }: P) {
               <Link href={`/${lang}/case-studies`} className="btn btn-primary">
                 {d.cta.work}
               </Link>
-              <a href={resumeHref} className="btn btn-ghost" {...(profile.cvUrl ? { target: "_blank", rel: "noopener" } : {})}>
+              <Link href={`/${lang}/resume`} className="btn btn-ghost">
                 {d.cta.resume}
-              </a>
+              </Link>
             </div>
           </div>
           <aside className="hero-side reveal">
-            <Monogram src={profile.portrait} name={profile.name} />
-            <dl className="now-next">
-              <div>
-                <dt>{d.home.now}</dt>
-                <dd>{t(profile.now, lang)}</dd>
-              </div>
-              <div>
-                <dt>{d.home.next}</dt>
-                <dd>{t(profile.next, lang)}</dd>
-              </div>
+            {profile.portrait && <Monogram src={profile.portrait} name={profile.name} />}
+            <dl className="facts">
+              {profile.facts.map((f) => (
+                <div key={f.label.en}>
+                  <dt>{t(f.label, lang)}</dt>
+                  <dd>{t(f.value, lang)}</dd>
+                </div>
+              ))}
             </dl>
           </aside>
         </div>
       </section>
 
-      {/* PROFILE */}
-      <section className="section">
-        <div className="container split">
-          <SectionHead num={num()} title={d.home.profile} />
-          <div className="split-body">
-            <p className="pull reveal">{t(profile.taglineAlt, lang)}</p>
-            {tl(profile.profileShort, lang).map((p, i) => (
-              <p key={i} className="body-lg reveal">
-                {p}
-              </p>
-            ))}
-            <Link href={`/${lang}/about`} className="text-link reveal">
-              {d.nav.about} <span aria-hidden>→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* FOCUS AREAS */}
-      <section className="section section-tint">
+      <section className="section section-tight">
         <div className="container">
-          <SectionHead
-            num={num()}
-            title={d.home.focus}
-            aside={
-              <Link href={`/${lang}/expertise`} className="text-link">
-                {d.cta.all} <span aria-hidden>→</span>
-              </Link>
-            }
-          />
-          <ol className="focus-grid">
-            {capabilities.map((c, i) => (
-              <li key={c.id} className="focus reveal">
-                <span className="focus-n">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{t(c.title, lang)}</h3>
-                <p>{t(c.description, lang)}</p>
-                <span className={`status-mark ${c.status}`}>{c.status === "applied" ? d.expertise.applied : d.expertise.developing}</span>
-              </li>
+          <h2 className="sr-only">{d.home.highlights}</h2>
+          <dl className="stats">
+            {highlights.map((h) => (
+              <div key={h.value} className="stat reveal">
+                <dt>{h.value}</dt>
+                <dd>{t(h.label, lang)}</dd>
+              </div>
             ))}
-          </ol>
+          </dl>
         </div>
       </section>
 
-      {/* INVENTORIES */}
-      {inv.length > 0 && (
-        <section className="section">
-          <div className="container">
-            <SectionHead num={num()} title={d.home.insights} sub={d.home.insightsSub} />
-            <div className="inv-grid">
-              {inv.map((i) => (
-                <article key={i.id} className="inv reveal">
-                  <p className="label">
-                    {t(i.kind, lang)}
-                    {i.draft && <DraftBadge d={d} />}
-                  </p>
-                  <h3 className="h3">{i.name}</h3>
-                  {(i.provider || i.date) && <p className="muted small">{[i.provider, i.date].filter(Boolean).join(" · ")}</p>}
-                  <p>{t(i.summary, lang)}</p>
-                  <ul className="trait-list">
-                    {tl(i.traits, lang).map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                  {i.atWork && <p className="muted">{t(i.atWork, lang)}</p>}
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* CASES */}
-      {featured.length > 0 && (
+      {cases.length > 0 && (
         <section className="section">
           <div className="container">
             <SectionHead
               num={num()}
-              title={d.home.selected}
+              title={d.home.work}
+              sub={d.home.workSub}
               aside={
                 <Link href={`/${lang}/case-studies`} className="text-link">
                   {d.cta.all} <span aria-hidden>→</span>
@@ -156,7 +89,7 @@ export default async function Home({ params }: P) {
               }
             />
             <div className="case-grid">
-              {featured.map((c, i) => (
+              {cases.map((c, i) => (
                 <CaseCard key={c.slug} c={c} lang={lang} index={i} />
               ))}
             </div>
@@ -164,44 +97,76 @@ export default async function Home({ params }: P) {
         </section>
       )}
 
-      {/* CAREER */}
+      <section className="section section-tint">
+        <div className="container">
+          <SectionHead num={num()} title={d.home.strengths} />
+          <ol className="focus-grid">
+            {strengths.map((s, i) => (
+              <li key={i} className="focus reveal">
+                <span className="focus-n">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{t(s.title, lang)}</h3>
+                <p>{t(s.text, lang)}</p>
+                <span className="focus-proof">{t(s.proof, lang)}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <SectionHead num={num()} title={d.home.insights} sub={t(inventories.source, lang)} />
+          <div className="inv-grid">
+            {inventories.items.map((i) => (
+              <article key={i.kind.en} className="inv reveal">
+                <p className="label">{t(i.kind, lang)}</p>
+                <h3 className="h3">{t(i.headline, lang)}</h3>
+                <p>{t(i.text, lang)}</p>
+                <ul className="trait-list">
+                  {tl(i.traits, lang).map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section section-tint">
         <div className="container split">
           <SectionHead num={num()} title={d.home.career} />
           <div className="split-body">
             <ol className="glance">
-              {xp.map((e) => (
+              {experience.map((e) => (
                 <li key={e.id} className="reveal">
-                  <span className="glance-when">{formatPeriod(e.start, e.end, d.experience.present, lang) || d.nav.experience}</span>
+                  <span className="glance-when">{formatPeriod(e.roles[e.roles.length - 1].start, e.roles[0].end, d.resume.present, lang)}</span>
                   <span className="glance-what">
-                    <strong>{t(e.position, lang)}</strong>
-                    {e.company && <span> · {e.company}</span>}
+                    <strong>{t(e.roles[0].title, lang)}</strong>
+                    <span> · {e.company}</span>
                   </span>
                 </li>
               ))}
-              {edu.map((e) => (
+              {education.map((e) => (
                 <li key={e.id} className="reveal">
-                  <span className="glance-when">{t(e.status, lang) || (e.end ?? d.nav.education)}</span>
+                  <span className="glance-when">
+                    {formatPeriod(e.end, e.end, "", lang).split(" — ")[0]}
+                    {e.expected && ` (${d.resume.expected})`}
+                  </span>
                   <span className="glance-what">
                     <strong>{t(e.degree, lang)}</strong>
-                    {e.school && <span> · {e.school}</span>}
+                    <span> · {e.school.split(",")[0]}</span>
                   </span>
                 </li>
               ))}
             </ol>
-            <div className="inline-links reveal">
-              <Link href={`/${lang}/experience`} className="text-link">
-                {d.nav.experience} <span aria-hidden>→</span>
-              </Link>
-              <Link href={`/${lang}/education`} className="text-link">
-                {d.nav.education} <span aria-hidden>→</span>
-              </Link>
-            </div>
+            <Link href={`/${lang}/resume`} className="text-link reveal">
+              {d.cta.resume} <span aria-hidden>→</span>
+            </Link>
           </div>
         </div>
       </section>
 
-      <ContactBand lang={lang} />
     </>
   );
 }

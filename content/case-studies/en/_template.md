@@ -10,7 +10,16 @@ summary: "One-sentence executive summary shown on the card."
 type: hypothetical
 category: "Brand Strategy"        # filtrelerde görünür
 company: ""                        # gerçek şirketse adı
+context: "MBA · Course name"       # hangi ders/proje kapsamında
+role: "Your role"
 date: "2026"
+cover: "/cases/klasor/cover.jpg"   # kart görseli (public/ altında)
+disclaimer: "Academic case study ... (gerçek şirketse: yalnızca kamuya açık kaynaklar kullanıldı)"
+# video: { src: "/cases/klasor/film.mp4", poster: "/cases/klasor/poster.jpg", caption: "..." }   → metinde <!-- media:video -->
+# gallery:                                                                                       → metinde <!-- media:gallery -->
+#   - { src: "/cases/klasor/gorsel.jpg", caption: "...", wide: true }
+# downloads:
+#   - { label: "Full report (PDF)", href: "/cases/klasor/rapor.pdf" }
 tags: ["Positioning", "STP"]
 order: 1                           # küçük = önce
 featured: true                     # ana sayfada göster

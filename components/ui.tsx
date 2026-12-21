@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import type { Dict } from "@/lib/i18n";
 
 export function PageHero({ eyebrow, title, lead, children }: { eyebrow?: string; title: string; lead?: string; children?: ReactNode }) {
   return (
@@ -26,14 +25,6 @@ export function SectionHead({ num, title, sub, aside }: { num?: string; title: s
       </div>
       {aside}
     </div>
-  );
-}
-
-export function DraftBadge({ d }: { d: Dict }) {
-  return (
-    <span className="draft-badge" title={d.draftNote}>
-      {d.draft}
-    </span>
   );
 }
 

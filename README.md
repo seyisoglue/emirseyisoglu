@@ -1,45 +1,36 @@
-# Emir Seyisoğlu — Personal Brand & Strategy Hub
+# Emir Seyisoğlu — kişisel site
 
 Next.js 16 ile yapılmış, iki dilli (EN/TR), açık/koyu temalı kişisel marka sitesi. Vercel'de yayınlanır. GitHub'a yapılan her değişiklik siteye otomatik olarak yansır.
 
 ## İçerik nerede?
 
-Kod bilmeden düzenleyebilirsin: GitHub'da dosyayı aç, kalem simgesine tıkla, değiştir, **Commit** de. Vercel birkaç dakika içinde yeni sürümü yayına alır.
+Kod bilmeden düzenleyebilirsin: GitHub'da dosyayı aç, kalem simgesine tıkla, değiştir ve **Commit** de. Vercel birkaç dakika içinde yeni sürümü yayına alır.
 
 | Ne | Dosya |
 |---|---|
-| İsim, başlık, tanıtım, e-posta, LinkedIn, CV, portre, form | `content/profile.ts` (üst kısım) |
-| Hakkımda bölümleri, envanterler (kişilik · değerler · meslek), vizyon, manifesto | `content/profile.ts` |
-| Deneyimler, eğitim, yetkinlikler ve kanıtları | `content/career.ts` |
-| Kitaplar (Okuma Odası), sertifikalar | `content/library.ts` |
-| Vaka çalışmaları | `content/case-studies/en/*.md` ve `content/case-studies/tr/*.md` |
-| Arayüz metinleri (menü, butonlar) | `lib/i18n.ts` |
-| Renkler ve tipografi | `app/globals.css` (en üstteki değişkenler) |
+| İsim, tanıtım, iletişim, öne çıkan rakamlar, güçlü yönler, Hakkımda, envanterler, hedefler | `content/profile.ts` |
+| Deneyim, eğitim, sertifikalar, etkinlikler, beceriler | `content/career.ts` |
+| Vaka çalışmaları | `content/case-studies/en/*.md` (Türkçe sürüm için `tr/` klasörü) |
+| Vaka görselleri, film ve PDF'ler | `public/cases/<vaka>/` |
+| CV | `public/cv/Emir-Seyisoglu-CV.pdf` (aynı adla değiştirirsen bütün linkler güncel kalır) |
+| Arayüz metinleri | `lib/i18n.ts` |
 
-### Temel kurallar
-- **İki dil:** Metinler `{ en: "...", tr: "..." }` şeklinde yazılır. `tr` boşsa İngilizcesi gösterilir.
-- **Boş alanlar gizlenir:** `""` veya `[]` bırakılan her şey (kurum adı, tarih, araçlar, sonuçlar…) sitede görünmez.
-- **Taslaklar:** `draft: true` olan kayıtlar canlı sitede **görünmez**. Bilgisayarda `npm run dev` ile çalışırken veya `SHOW_DRAFTS=1` ortam değişkeni tanımlıyken "Draft" etiketiyle görünür. Vercel'de bu değişkeni yalnızca **Preview** ortamına eklersen, taslakları canlı siteyi etkilemeden önizleyebilirsin.
-- **İçeriği olmayan sayfalar menüden gizlenir:** Okuma Odası ve Sertifikalar, ilk yayınlanmış kayıt eklenene kadar menüde görünmez.
+Metinler `{ en: "...", tr: "..." }` şeklindedir. `tr` boş bırakılırsa İngilizcesi gösterilir.
+
+## Sayfalar ve kısa linkler
+
+- `/en` ana sayfa · `/en/case-studies` çalışmalar · `/en/about` hakkımda · `/en/resume` özgeçmiş. Türkçesi için `/tr/...`
+- CV'de kullanmak için kısa linkler:
+  - `/brand-x` → Brand X vakası
+  - `/kahve-dunyasi` → Kahve Dünyası UK vakası
+  - `/cv` → CV PDF
 
 ## Yeni vaka çalışması
 
 1. `content/case-studies/en/_template.md` dosyasını kopyala ve yeniden adlandır. Dosya adı sayfa adresi olur.
-2. `type` alanını doğru seç: `real-company` · `academic` · `personal` · `hypothetical`. Sitede her vaka türüyle etiketlenir. Gerçek şirket vakalarında yalnızca **kamuya açık kaynakları** kullan.
-3. Kullandığın çerçeveleri (SWOT, PESTLE, STP, 4P, Porter) `frameworks` altında doldur. Görünmesini istediğin yere metinde `<!-- framework:swot -->` gibi bir işaret koy.
-4. Kaynakları `sources` altına yaz.
-5. Hazır olduğunda `draft: false` yap. `featured: true` olanlar ana sayfada görünür.
-6. Türkçe sürüm için aynı dosya adıyla `tr/` klasörüne bir kopya koy.
-
-`sample-specialty-coffee.md` dosyası yalnızca sayfa düzenini göstermek için hazırlanmış **hipotetik bir örnektir** (taslak, canlıda görünmez). İşin bitince silebilirsin.
-
-## Dosyalar
-- **Portre:** `public/portrait.jpg` → `profile.portrait: "/portrait.jpg"`
-- **CV:** `public/cv/emir-seyisoglu-cv.pdf` → `profile.cvUrl: "/cv/emir-seyisoglu-cv.pdf"`. Boşsa "View Résumé" butonu Deneyim sayfasına gider.
-- **Sertifika PDF:** `public/certificates/...` → sertifika kaydında `file`
-
-## İletişim formu
-`profile.formEndpoint` alanına [Formspree](https://formspree.io) gibi bir servisten alınan form adresini yaz. Mesajlar e-postana gelir. Bu alan boşsa ve `profile.email` doluysa, form ziyaretçinin e-posta uygulamasını hazır mesajla açar. Formda spam koruması (honeypot) vardır.
+2. Türü (`type`) seç ve `disclaimer` alanına vakanın bağlamını yaz. Gerçek şirket vakalarında yalnızca kamuya açık kaynakları kullan.
+3. Görselleri, filmi ve PDF'i `public/cases/<vaka>/` klasörüne koy ve frontmatter'da adreslerini yaz.
+4. `featured: true` olan vakalar ana sayfada görünür. Kısa link istersen `next.config.ts` dosyasına bir satır ekle.
 
 ## Teknik
 - Next.js App Router, tamamı statik üretilir, hızlı yüklenir.

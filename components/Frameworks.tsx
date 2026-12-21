@@ -23,6 +23,7 @@ const L = {
     positioning: "Positioning",
     target: "Target",
     fourP: "Marketing Mix (4P)",
+    mix: "Decision canvas",
     product: "Product",
     price: "Price",
     place: "Place",
@@ -58,6 +59,7 @@ const L = {
     positioning: "Konumlandırma",
     target: "Hedef",
     fourP: "Pazarlama Karması (4P)",
+    mix: "Karar tablosu",
     product: "Ürün",
     price: "Fiyat",
     place: "Dağıtım",
@@ -104,12 +106,15 @@ export default function Framework({ name, data, lang }: { name: keyof Frameworks
 
   if (name === "swot" && data.swot) {
     const s = data.swot;
+    const keys = (["strengths", "weaknesses", "opportunities", "threats"] as const).filter((k) => s[k]?.length);
+    const full = keys.length === 4;
+    const title = full ? l("swot") : keys.length === 2 && !s.strengths && !s.weaknesses ? `SWOT — ${l("external")}` : l("swot");
     return (
-      <Frame title={l("swot")} code="swot">
+      <Frame title={title} code="swot">
         <div className="swot">
-          <span className="swot-axis swot-axis-top">{l("internal")}</span>
-          <span className="swot-axis swot-axis-bottom">{l("external")}</span>
-          {(["strengths", "weaknesses", "opportunities", "threats"] as const).map((k) => (
+          {full && <span className="swot-axis swot-axis-top">{l("internal")}</span>}
+          {full && <span className="swot-axis swot-axis-bottom">{l("external")}</span>}
+          {keys.map((k) => (
             <div key={k} className={`swot-cell swot-${k}`}>
               <h4>
                 <span className="swot-letter">{k[0].toUpperCase()}</span>
@@ -180,10 +185,11 @@ export default function Framework({ name, data, lang }: { name: keyof Frameworks
   }
 
   if (name === "fourP" && data.fourP) {
+    const keys = (["product", "price", "place", "promotion"] as const).filter((k) => data.fourP![k]?.length);
     return (
-      <Frame title={l("fourP")} code="4p">
-        <div className="fourp">
-          {(["product", "price", "place", "promotion"] as const).map((k) => (
+      <Frame title={keys.length === 4 ? l("fourP") : l("mix")} code="4p">
+        <div className="fourp" style={{ ["--cols" as string]: keys.length }}>
+          {keys.map((k) => (
             <div key={k} className="fourp-cell">
               <h4>{l(k)}</h4>
               <Items items={data.fourP![k]} />

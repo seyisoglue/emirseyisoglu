@@ -1,6 +1,5 @@
 import { profile } from "@/content/profile";
-import { books, certifications } from "@/content/library";
-import { getDict, routes, visible, locales, type Lang } from "@/lib/i18n";
+import { getDict, routes, locales, type Lang } from "@/lib/i18n";
 
 export function baseUrl(): string {
   if (profile.siteUrl) return profile.siteUrl.replace(/\/$/, "");
@@ -8,15 +7,9 @@ export function baseUrl(): string {
   return v ? `https://${v}` : "http://localhost:3000";
 }
 
-/** Pages whose content is entirely empty are left out of navigation. */
 export function navItems(lang: Lang) {
   const d = getDict(lang);
-  const hidden = new Set<string>();
-  if (visible(books).length === 0) hidden.add("readingRoom");
-  if (visible(certifications).length === 0) hidden.add("certifications");
-  return routes
-    .filter((r) => !hidden.has(r.key))
-    .map((r) => ({ key: r.key, path: r.path, label: d.nav[r.key as keyof typeof d.nav] as string }));
+  return routes.map((r) => ({ key: r.key, path: r.path, label: d.nav[r.key] }));
 }
 
 export function pageMeta(lang: Lang, path: string, title: string, description: string) {

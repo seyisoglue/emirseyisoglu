@@ -1,222 +1,142 @@
 // ═════════════════════════════════════════════════════════════════════
-//  DENEYİM · EĞİTİM · YETKİNLİKLER
-//  Boş alanlar ("" veya []) sitede gizlenir. Rakam uydurma — yalnızca
-//  doğrulayabildiğin ve paylaşabileceğin sonuçları yaz.
+//  ÖZGEÇMİŞ: deneyim · eğitim · sertifikalar · etkinlikler · beceriler
+//  Kaynak: Emir_Seyisoglu_CV_21.12.2026.pdf
 // ═════════════════════════════════════════════════════════════════════
 import type { L, LList } from "@/lib/i18n";
 
-// Yetkinlik etiketleri — Deneyim sayfasındaki filtreler bunlardan oluşur.
-export const competencyLabels: Record<string, L> = {
-  funnel: { en: "Funnel management", tr: "Huni yönetimi" },
-  field: { en: "Field marketing", tr: "Saha pazarlaması" },
-  channel: { en: "Channel relationships", tr: "Kanal ilişkileri" },
-  analytics: { en: "Performance analysis", tr: "Performans analizi" },
-  leadership: { en: "Team leadership", tr: "Ekip liderliği" },
-  b2c: { en: "B2C sales", tr: "B2C satış" },
-};
-
-export type Experience = {
-  id: string;
-  company: string;
-  position: L;
-  start: string; // ör. "2025-01"
-  end?: string; // boş = devam ediyor
-  location?: L;
-  summary?: L;
-  responsibilities: LList;
-  tools: string[];
-  projects: LList;
-  results: LList;
-  competencies: (keyof typeof competencyLabels)[];
-  draft?: boolean;
-};
+export type Role = { title: L; type?: L; start: string; end?: string; points: LList };
+export type Experience = { id: string; company: string; location: string; roles: Role[] };
 
 export const experience: Experience[] = [
   {
-    id: "admissions",
-    company: "", // ← kurum adını yaz
-    position: { en: "Marketing & Admissions", tr: "Pazarlama ve Kabul" }, // ← resmi unvanını yaz
-    start: "", // ← ör. "2025-01"
-    summary: {
-      en: "Nearly two years in higher-education enrollment sales, across the full commercial chain from demand generation to registration.",
-      tr: "Talep yaratmadan kayda kadar tüm ticari zincirde, yükseköğretim kayıt satışında yaklaşık iki yıl.",
-    },
-    responsibilities: {
-      en: [
-        "Managing the B2C enrollment funnel from lead generation to registration.",
-        "Planning and executing field marketing activities.",
-        "Building and maintaining channel relationships.",
-        "Analysing funnel and team performance to guide decisions.",
-        "Leading field teams of up to 100 people.",
-      ],
-      tr: [
-        "Aday üretiminden kayda kadar B2C kayıt hunisinin yönetimi.",
-        "Saha pazarlama faaliyetlerinin planlanması ve yürütülmesi.",
-        "Kanal ilişkilerinin kurulması ve sürdürülmesi.",
-        "Kararlara yön vermek için huni ve ekip performansının analizi.",
-        "100 kişiye kadar saha ekiplerinin yönetimi.",
-      ],
-    },
-    tools: [], // ← ör. ["Excel", "Power BI", "Salesforce"]
-    projects: { en: [], tr: [] }, // ← paylaşılabilir projeler
-    results: { en: [], tr: [] }, // ← ölçülebilir sonuçlar (ör. "Dönüşüm oranını X%'ten Y%'ye çıkardım")
-    competencies: ["funnel", "b2c", "field", "channel", "analytics", "leadership"],
+    id: "mef",
+    company: "MEF University",
+    location: "Sarıyer, Istanbul",
+    roles: [
+      {
+        title: { en: "Marketing & Admissions Assistant Specialist", tr: "Pazarlama ve Kabul Uzman Yardımcısı" },
+        start: "2025-02",
+        points: {
+          en: [
+            "Contributed, as part of the admissions team, to lifting enrollment occupancy (the unit's sales target) from 87% to 93.76% (+6.76 pp) in year one, reversing a multi-year decline.",
+            "Independently run all admissions performance analysis: benchmark occupancy rates against prior years, prepare event performance reports and analyse competitor universities.",
+            "Lead a 20-person team during the academic year and a 100-person team in the summer preference period, owning recruitment, task allocation and individual event scheduling.",
+            "Manage high schools and counselors as key channel partners via visits, joint events and promotional materials.",
+            "Manage the B2C prospect funnel through one-to-one consultations, following up from first inquiry to application.",
+            "Coordinate timelines and resources for large-scale campaigns and events; track marketing budget spending.",
+            "Designed and built TanıtımApp on my own initiative: a CRM reporting tool with n8n email and calendar automation.",
+          ],
+          tr: [
+            "Kabul ekibinin bir parçası olarak, birimin satış hedefi olan kayıt doluluk oranının ilk yılda %87'den %93,76'ya (+6,76 puan) çıkmasına ve yıllardır süren düşüşün tersine dönmesine katkı sağladım.",
+            "Kabul performans analizlerinin tamamını bağımsız yürütüyorum: doluluk oranlarını önceki yıllarla kıyaslıyor, etkinlik performans raporları hazırlıyor ve rakip üniversiteleri analiz ediyorum.",
+            "Akademik yıl boyunca 20 kişilik, yaz tercih döneminde 100 kişilik ekibi yönetiyor; işe alım, görev dağılımı ve etkinlik planlamasını üstleniyorum.",
+            "Liseleri ve rehber öğretmenleri ziyaretler, ortak etkinlikler ve tanıtım materyalleriyle kilit kanal ortakları olarak yönetiyorum.",
+            "B2C aday hunisini bire bir görüşmelerle, ilk temastan başvuruya kadar takip ederek yönetiyorum.",
+            "Büyük ölçekli kampanya ve etkinliklerin takvim ve kaynaklarını koordine ediyor, pazarlama bütçesi harcamalarını takip ediyorum.",
+            "Kendi inisiyatifimle TanıtımApp'i tasarlayıp geliştirdim: n8n ile e-posta ve takvim otomasyonu içeren bir CRM raporlama aracı.",
+          ],
+        },
+      },
+      {
+        title: { en: "Corporate Relations Promotion Team Coordinator", tr: "Kurumsal İlişkiler Tanıtım Ekibi Koordinatörü" },
+        type: { en: "Part-time", tr: "Yarı zamanlı" },
+        start: "2024-07",
+        end: "2025-01",
+        points: {
+          en: ["Organised “A Day at University” with the Dean of Students and clubs; coordinated school-visit promotion teams."],
+          tr: ["Öğrenci Dekanlığı ve kulüplerle “Üniversitede Bir Gün” etkinliğini düzenledim; okul ziyareti tanıtım ekiplerini koordine ettim."],
+        },
+      },
+    ],
+  },
+  {
+    id: "altinay",
+    company: "Altınay Robotics",
+    location: "Kartal, Istanbul",
+    roles: [
+      {
+        title: { en: "R&D Intern", tr: "Ar-Ge Stajyeri" },
+        start: "2024-07",
+        end: "2024-09",
+        points: {
+          en: ["TÜBİTAK-supported robotic-arm project, Future Systems Department."],
+          tr: ["TÜBİTAK destekli robotik kol projesi, Gelecek Sistemler Departmanı."],
+        },
+      },
+    ],
+  },
+  {
+    id: "production",
+    company: "Silverline Appliances · Timay & Tempo",
+    location: "Merzifon, Amasya",
+    roles: [
+      {
+        title: { en: "Production Intern", tr: "Üretim Stajyeri" },
+        start: "2023-07",
+        end: "2023-09",
+        points: { en: [], tr: [] },
+      },
+    ],
   },
 ];
 
-// ── EĞİTİM ─────────────────────────────────────────────────────────────
-export type Education = {
-  id: string;
-  degree: L;
-  school: string;
-  start?: string;
-  end?: string;
-  status?: L;
-  achievements: LList;
-  courses: LList;
-  research: LList;
-  draft?: boolean;
-};
+export type Education = { id: string; degree: L; school: string; start?: string; end: string; expected?: boolean; points: LList; cases?: { label: string; href: string }[] };
 
 export const education: Education[] = [
   {
     id: "mba",
     degree: { en: "Master of Business Administration (MBA)", tr: "İşletme Yüksek Lisansı (MBA)" },
-    school: "", // ← okul adı
-    status: { en: "In progress", tr: "Devam ediyor" },
-    achievements: { en: [], tr: [] },
-    courses: { en: [], tr: [] }, // ← ör. ["Strategic Management", "Marketing Management", "Corporate Finance"]
-    research: { en: [], tr: [] },
+    school: "MEF University, Istanbul",
+    start: "2026-08",
+    end: "2028-06",
+    expected: true,
+    points: {
+      en: ["Thesis programme · Focus: Strategy, Brand & Marketing Management", "Thesis interest: brand positioning"],
+      tr: ["Tezli program · Odak: Strateji, Marka ve Pazarlama Yönetimi", "Tez ilgisi: marka konumlandırma"],
+    },
+    cases: [
+      { label: "Brand X", href: "/case-studies/brand-x" },
+      { label: "Kahve Dünyası UK", href: "/case-studies/kahve-dunyasi-uk" },
+    ],
   },
   {
     id: "bsc",
-    degree: { en: "Bachelor's Degree in Engineering", tr: "Mühendislik Lisans Derecesi" }, // ← bölümü yaz (ör. Endüstri Mühendisliği)
-    school: "",
-    achievements: { en: [], tr: [] },
-    courses: { en: [], tr: [] },
-    research: { en: [], tr: [] },
+    degree: { en: "B.Sc. Mechanical Engineering, Minor in Business Administration", tr: "Makine Mühendisliği Lisans, İşletme Yan Dal" },
+    school: "MEF University, Istanbul",
+    end: "2025-06",
+    points: {
+      en: ["GPA 3.06 / 4.00", "100% scholarship", "100% English-taught"],
+      tr: ["GNO 3,06 / 4,00", "%100 burslu", "%100 İngilizce eğitim"],
+    },
   },
 ];
 
-export const educationWhy: LList = {
+export const certifications = [
+  { title: "Leading Transformations: Manage Change", provider: "Macquarie University", year: "2024" },
+  { title: "Young Executive Academy", provider: "Go Academy", year: "2024" },
+  { title: "Project Management", provider: "UC Irvine", year: "" },
+  { title: "YetGen", provider: "YetGen", year: "" },
+  { title: "Artificial Intelligence", provider: "IBM", year: "" },
+];
+
+export const activities: LList = {
   en: [
-    "Engineering taught me to model problems: identify variables, constraints and trade-offs, and test assumptions with data.",
-    "Business education adds the questions engineering does not ask — what customers value, how markets compete, how decisions create or destroy financial value.",
-    "Together they make it possible to move from analysis to recommendation to execution without losing rigour along the way.",
+    "Founder & President, MEF Technic Club",
+    "Founder & Board Member, Mechanical Engineering Club",
+    "Vice President, Industrial Engineering Club (3 years); also Social Media Team Leader",
+    "Certified Student Mentor: mentored 5 students since 2021; certified by MEF University in 2023",
   ],
   tr: [
-    "Mühendislik bana problemleri modellemeyi öğretti: değişkenleri, kısıtları ve ödünleşimleri belirlemek, varsayımları veriyle test etmek.",
-    "İşletme eğitimi mühendisliğin sormadığı soruları ekliyor: müşteriler neye değer verir, pazarlar nasıl rekabet eder, kararlar finansal değeri nasıl yaratır ya da yok eder.",
-    "Birlikte, titizliği kaybetmeden analizden öneriye ve uygulamaya geçmeyi mümkün kılıyorlar.",
+    "Kurucu ve Başkan, MEF Teknik Kulübü",
+    "Kurucu ve Yönetim Kurulu Üyesi, Makine Mühendisliği Kulübü",
+    "Başkan Yardımcısı, Endüstri Mühendisliği Kulübü (3 yıl); Sosyal Medya Ekip Lideri",
+    "Sertifikalı Öğrenci Mentoru: 2021'den bu yana 5 öğrenciye mentorluk; MEF Üniversitesi sertifikası, 2023",
   ],
 };
 
-// ── YETKİNLİKLER ───────────────────────────────────────────────────────
-// status: "applied" = iş deneyiminde uygulandı · "developing" = eğitim/proje ile gelişiyor
-// evidence: { type: "experience" | "education" | "case" | "cert", id, note }
-export type Evidence = { type: "experience" | "education" | "case" | "cert"; id: string; note: L };
-export type Capability = {
-  id: string;
-  title: L;
-  description: L;
-  status: "applied" | "developing";
-  skills: LList;
-  evidence: Evidence[];
-};
-
-export const capabilities: Capability[] = [
-  {
-    id: "strategy",
-    title: { en: "Business & Corporate Strategy", tr: "İş ve Kurumsal Strateji" },
-    description: {
-      en: "Structuring strategic questions, assessing competitive position and translating analysis into choices.",
-      tr: "Stratejik soruları yapılandırmak, rekabet konumunu değerlendirmek ve analizi seçimlere dönüştürmek.",
-    },
-    status: "developing",
-    skills: { en: ["Competitive analysis", "Strategic frameworks", "Market entry logic"], tr: ["Rekabet analizi", "Stratejik çerçeveler", "Pazara giriş mantığı"] },
-    evidence: [{ type: "education", id: "mba", note: { en: "MBA coursework", tr: "MBA dersleri" } }],
-  },
-  {
-    id: "brand",
-    title: { en: "Brand Strategy & Positioning", tr: "Marka Stratejisi ve Konumlandırma" },
-    description: {
-      en: "Defining who a brand is for, what it stands for and why it should be chosen.",
-      tr: "Bir markanın kimin için olduğunu, neyi temsil ettiğini ve neden seçilmesi gerektiğini tanımlamak.",
-    },
-    status: "developing",
-    skills: { en: ["Segmentation & targeting", "Value proposition", "Positioning"], tr: ["Segmentasyon ve hedefleme", "Değer önerisi", "Konumlandırma"] },
-    evidence: [{ type: "education", id: "mba", note: { en: "MBA coursework", tr: "MBA dersleri" } }],
-  },
-  {
-    id: "marketing",
-    title: { en: "Marketing & Consumer Insights", tr: "Pazarlama ve Tüketici İçgörüsü" },
-    description: {
-      en: "Understanding how prospects decide, and designing marketing that meets them at each step.",
-      tr: "Adayların nasıl karar verdiğini anlamak ve her adımda onlarla buluşan pazarlamayı tasarlamak.",
-    },
-    status: "applied",
-    skills: { en: ["Field marketing", "B2C funnel", "Customer journey"], tr: ["Saha pazarlaması", "B2C huni", "Müşteri yolculuğu"] },
-    evidence: [{ type: "experience", id: "admissions", note: { en: "Field marketing and B2C funnel ownership", tr: "Saha pazarlaması ve B2C huni yönetimi" } }],
-  },
-  {
-    id: "growth",
-    title: { en: "Commercial Growth", tr: "Ticari Büyüme" },
-    description: {
-      en: "Building pipeline through channels and partnerships, and converting it into results.",
-      tr: "Kanallar ve iş birlikleriyle bir aday havuzu oluşturmak ve bunu sonuca dönüştürmek.",
-    },
-    status: "applied",
-    skills: { en: ["Channel management", "Partnerships", "Sales execution"], tr: ["Kanal yönetimi", "İş birlikleri", "Satış uygulaması"] },
-    evidence: [{ type: "experience", id: "admissions", note: { en: "Channel relationships and enrollment sales", tr: "Kanal ilişkileri ve kayıt satışı" } }],
-  },
-  {
-    id: "analytics",
-    title: { en: "Business Analytics", tr: "İş Analitiği" },
-    description: {
-      en: "Turning operational data into performance insight and decisions.",
-      tr: "Operasyonel veriyi performans içgörüsüne ve karara dönüştürmek.",
-    },
-    status: "applied",
-    skills: { en: ["Funnel metrics", "Performance reporting", "Quantitative reasoning"], tr: ["Huni metrikleri", "Performans raporlama", "Sayısal akıl yürütme"] },
-    evidence: [
-      { type: "experience", id: "admissions", note: { en: "Funnel and team performance analysis", tr: "Huni ve ekip performans analizi" } },
-      { type: "education", id: "bsc", note: { en: "Engineering education", tr: "Mühendislik eğitimi" } },
-    ],
-  },
-  {
-    id: "finance",
-    title: { en: "Financial & Business Acumen", tr: "Finansal ve İş Yetkinliği" },
-    description: {
-      en: "Reading how commercial decisions affect revenue, cost and value.",
-      tr: "Ticari kararların gelir, maliyet ve değer üzerindeki etkisini okumak.",
-    },
-    status: "developing",
-    skills: { en: ["Unit economics", "Financial statements", "Business cases"], tr: ["Birim ekonomisi", "Finansal tablolar", "İş gerekçeleri"] },
-    evidence: [{ type: "education", id: "mba", note: { en: "MBA coursework", tr: "MBA dersleri" } }],
-  },
-  {
-    id: "problem",
-    title: { en: "Problem Solving", tr: "Problem Çözme" },
-    description: {
-      en: "Structured, hypothesis-driven problem solving rooted in an engineering mindset.",
-      tr: "Mühendislik bakış açısına dayanan, yapılandırılmış ve hipotez odaklı problem çözme.",
-    },
-    status: "applied",
-    skills: { en: ["Root-cause analysis", "Process design", "Structured thinking"], tr: ["Kök neden analizi", "Süreç tasarımı", "Yapılandırılmış düşünme"] },
-    evidence: [
-      { type: "education", id: "bsc", note: { en: "Engineering education", tr: "Mühendislik eğitimi" } },
-      { type: "experience", id: "admissions", note: { en: "Improving funnel performance", tr: "Huni performansını iyileştirme" } },
-    ],
-  },
-  {
-    id: "leadership",
-    title: { en: "Leadership & Management", tr: "Liderlik ve Yönetim" },
-    description: {
-      en: "Coordinating large field teams around shared targets.",
-      tr: "Büyük saha ekiplerini ortak hedefler etrafında koordine etmek.",
-    },
-    status: "applied",
-    skills: { en: ["Team coordination", "Training & onboarding", "Target setting"], tr: ["Ekip koordinasyonu", "Eğitim ve oryantasyon", "Hedef belirleme"] },
-    evidence: [{ type: "experience", id: "admissions", note: { en: "Leading teams of up to 100 people", tr: "100 kişiye kadar ekip yönetimi" } }],
-  },
+export const skills: { label: L; items: string }[] = [
+  { label: { en: "Commercial", tr: "Ticari" }, items: "B2C sales funnel · Channel and key stakeholder management · Field marketing · Customer acquisition" },
+  { label: { en: "Analytics", tr: "Analitik" }, items: "Competitor analysis · Funnel analysis · CRM reporting · Excel (pivot tables, XLOOKUP)" },
+  { label: { en: "Tools", tr: "Araçlar" }, items: "Microsoft Office · n8n · Zapier · PostHog · Claude, Claude Code" },
+  { label: { en: "Languages", tr: "Diller" }, items: "English (C1)" },
 ];

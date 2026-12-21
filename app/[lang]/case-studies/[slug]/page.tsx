@@ -4,7 +4,6 @@ import { getCase, getCaseSlugs } from "@/lib/cases";
 import { getDict, isLang, locales, type Lang } from "@/lib/i18n";
 import { pageMeta } from "@/lib/site";
 import Framework from "@/components/Frameworks";
-import { DraftBadge } from "@/components/ui";
 
 type P = { params: Promise<{ lang: string; slug: string }> };
 
@@ -42,10 +41,9 @@ export default async function CasePage({ params }: P) {
           <div className="case-hero-grid">
             <div>
               <p className="case-kicker">
-                <span className={`type-tag type-${c.type}`}>{d.cases.types[c.type]}</span>
+                <span className="type-tag">{d.cases.types[c.type]}</span>
                 <span>{c.category}</span>
                 {c.date && <span>{c.date}</span>}
-                {c.draft && <DraftBadge d={d} />}
               </p>
               <h1 className="display">{c.title}</h1>
               <p className="lead">{c.summary}</p>
@@ -53,8 +51,20 @@ export default async function CasePage({ params }: P) {
             <dl className="case-facts">
               {c.company && (
                 <div>
-                  <dt>Company</dt>
+                  <dt>{d.cases.company}</dt>
                   <dd>{c.company}</dd>
+                </div>
+              )}
+              {c.context && (
+                <div>
+                  <dt>{d.cases.context}</dt>
+                  <dd>{c.context}</dd>
+                </div>
+              )}
+              {c.role && (
+                <div>
+                  <dt>{d.cases.role}</dt>
+                  <dd>{c.role}</dd>
                 </div>
               )}
               {c.frameworkNames.length > 0 && (
@@ -63,15 +73,9 @@ export default async function CasePage({ params }: P) {
                   <dd>{c.frameworkNames.map((f) => fwLabel[f] ?? f).join(" · ")}</dd>
                 </div>
               )}
-              {c.tags.length > 0 && (
-                <div>
-                  <dt>Tags</dt>
-                  <dd>{c.tags.join(" · ")}</dd>
-                </div>
-              )}
             </dl>
           </div>
-          <p className="type-note">{d.cases.typeNotes[c.type]}</p>
+          {c.disclaimer && <p className="type-note">{c.disclaimer}</p>}
           {c.fallback && <p className="type-note">{d.enOnly}</p>}
         </div>
       </header>
@@ -104,9 +108,40 @@ export default async function CasePage({ params }: P) {
           {c.parts.map((p, i) =>
             p.kind === "html" ? (
               <div key={i} className="prose" dangerouslySetInnerHTML={{ __html: p.html }} />
-            ) : (
+            ) : p.kind === "framework" ? (
               <Framework key={i} name={p.name} data={c.frameworks} lang={lang} />
-            )
+            ) : p.kind === "video" && c.video ? (
+              <figure key={i} className="case-video reveal">
+                <video controls preload="none" playsInline poster={c.video.poster} aria-label={d.cases.film}>
+                  <source src={c.video.src} type="video/mp4" />
+                </video>
+                {c.video.caption && <figcaption>{c.video.caption}</figcaption>}
+              </figure>
+            ) : p.kind === "gallery" ? (
+              <div key={i} className="case-gallery">
+                {c.gallery.map((g) => (
+                  <figure key={g.src} className={`reveal${g.wide ? " is-wide" : ""}`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={g.src} alt={g.caption ?? ""} loading="lazy" />
+                    {g.caption && <figcaption>{g.caption}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            ) : null
+          )}
+          {c.downloads.length > 0 && (
+            <section className="downloads">
+              <h2 className="label">{d.cases.downloads}</h2>
+              <ul>
+                {c.downloads.map((f) => (
+                  <li key={f.href}>
+                    <a href={f.href} target="_blank" rel="noopener" className="btn btn-ghost">
+                      {f.label} ↓
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
           {c.sources.length > 0 && (
             <section id="sources" className="sources">
@@ -131,9 +166,9 @@ export default async function CasePage({ params }: P) {
             <Link href={`/${lang}/case-studies`} className="btn btn-ghost">
               ← {d.cases.back}
             </Link>
-            <Link href={`/${lang}/contact`} className="btn btn-primary">
+            <a href="#contact" className="btn btn-primary">
               {d.cta.contact}
-            </Link>
+            </a>
           </div>
         </div>
       </div>
