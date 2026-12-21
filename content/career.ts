@@ -37,16 +37,6 @@ export const experience: Experience[] = [
           ],
         },
       },
-      {
-        title: { en: "Corporate Relations Promotion Team Coordinator", tr: "Kurumsal İlişkiler Tanıtım Ekibi Koordinatörü" },
-        type: { en: "Part-time", tr: "Yarı zamanlı" },
-        start: "2024-07",
-        end: "2025-01",
-        points: {
-          en: ["Organised “A Day at University” with the Dean of Students and clubs; coordinated school-visit promotion teams."],
-          tr: ["Öğrenci Dekanlığı ve kulüplerle “Üniversitede Bir Gün” etkinliğini düzenledim; okul ziyareti tanıtım ekiplerini koordine ettim."],
-        },
-      },
     ],
   },
   {
