@@ -7,6 +7,7 @@ import { getCases } from "@/lib/cases";
 import { getDict, isLang, t, type Lang } from "@/lib/i18n";
 import { pageMeta } from "@/lib/site";
 import { IconArrow, IconDownload, IconLinkedIn, IconMail, IconPin } from "@/components/icons";
+import { InventoryVisual, ResumeVisual } from "@/components/HomeVisuals";
 
 type P = { params: Promise<{ lang: string }> };
 
@@ -23,7 +24,6 @@ export default async function Home({ params }: P) {
   const d = getDict(lang);
   const cases = getCases(lang);
   const role = experience[0]?.roles[0];
-  const topScores = [personality.traits[0], values.scores[0], career.interests[0]];
   const initials = profile.name.split(" ").map((p) => p[0]).join("");
 
   return (
@@ -35,6 +35,7 @@ export default async function Home({ params }: P) {
             {initials}
           </span>
           <h1 className="home-name">{profile.name}</h1>
+          <p className="home-summary">{t(profile.summary, lang)}</p>
           <ul className="pills">
             {profile.linkedin && (
               <li>
@@ -70,15 +71,9 @@ export default async function Home({ params }: P) {
           </ul>
         </header>
 
-        <div className="bento">
-          <Link href={`/${lang}/case-studies`} className="tile tile-work reveal">
-            <div className="tile-top">
-              <span className="tile-n">01</span>
-              <span className="tile-go">
-                <IconArrow />
-              </span>
-            </div>
-            <div className="tile-covers" aria-hidden>
+        <div className="tiles">
+          <Link href={`/${lang}/case-studies`} className="tile reveal">
+            <div className="tile-visual tile-covers" aria-hidden>
               {cases.slice(0, 2).map(
                 (c) =>
                   c.cover && (
@@ -87,56 +82,48 @@ export default async function Home({ params }: P) {
                   )
               )}
             </div>
-            <div className="tile-foot">
+            <div className="tile-body">
+              <span className="tile-n">01</span>
               <h2>{d.nav.work}</h2>
-              <ul className="tile-list">
-                {cases.slice(0, 3).map((c) => (
-                  <li key={c.slug}>{c.title.split(":")[0]}</li>
-                ))}
-              </ul>
+              <p className="tile-meta">{cases.map((c) => c.title.split(":")[0].replace(" in the United Kingdom", " UK")).join(" · ")}</p>
             </div>
+            <span className="tile-go">
+              <IconArrow />
+            </span>
           </Link>
 
-          <Link href={`/${lang}/resume`} className="tile tile-resume reveal">
-            <div className="tile-top">
-              <span className="tile-n">02</span>
-              <span className="tile-go">
-                <IconArrow />
-              </span>
+          <Link href={`/${lang}/resume`} className="tile reveal">
+            <div className="tile-visual" aria-hidden>
+              <ResumeVisual />
             </div>
-            <div className="tile-foot">
+            <div className="tile-body">
+              <span className="tile-n">02</span>
               <h2>{d.nav.resume}</h2>
               {role && (
                 <p className="tile-meta">
-                  {t(role.title, lang)}
-                  <br />
-                  <span>{experience[0].company}</span>
+                  {t(role.title, lang)} · {experience[0].company}
                 </p>
               )}
             </div>
+            <span className="tile-go">
+              <IconArrow />
+            </span>
           </Link>
 
-          <Link href={`/${lang}/inventories`} className="tile tile-inv reveal">
-            <div className="tile-top">
+          <Link href={`/${lang}/inventories`} className="tile reveal">
+            <div className="tile-visual" aria-hidden>
+              <InventoryVisual />
+            </div>
+            <div className="tile-body">
               <span className="tile-n">03</span>
-              <span className="tile-go">
-                <IconArrow />
-              </span>
-            </div>
-            <div className="tile-foot">
               <h2>{d.nav.inventories}</h2>
-              <ul className="mini-scores">
-                {topScores.map((s) => (
-                  <li key={s.label.en}>
-                    <span>{t(s.label, lang)}</span>
-                    <span className="mini-bar">
-                      <i style={{ width: `${s.score}%` }} />
-                    </span>
-                    <b>{s.score}</b>
-                  </li>
-                ))}
-              </ul>
+              <p className="tile-meta">
+                {[personality.title, values.title, career.title].map((x) => t(x, lang)).join(" · ")}
+              </p>
             </div>
+            <span className="tile-go">
+              <IconArrow />
+            </span>
           </Link>
         </div>
 
